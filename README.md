@@ -1,6 +1,6 @@
 ﻿# Car Key Supply
 
-Automotive locksmith website for Car Key Supply in Elbridge, NY, serving Greater Syracuse. Built with Astro, TypeScript and Tailwind CSS, with English content and a responsive image pipeline.
+Automotive locksmith website for Car Key Supply in Elbridge, NY, serving Central NY, including Auburn and nearby communities. Built with Astro, TypeScript and Tailwind CSS, with English content and a responsive image pipeline.
 
 ## Development
 

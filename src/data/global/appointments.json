@@ -11,9 +11,11 @@
       "vehicleModel": "Model",
       "service": "What do you need?",
       "workingKey": "Do you have a working key?",
+      "pushToStart": "Does your vehicle have push-to-start?",
+      "visitPreference": "Would you prefer we come to you, or you come to us?",
       "preferredDate": "Preferred date (optional)",
       "preferredTime": "Preferred time (optional)",
-      "location": "Your town or ZIP code",
+      "location": "Where is the vehicle? Provide the full address",
       "notes": "Anything else? (optional)",
       "vehicleMake": "Make"
     },
@@ -23,34 +25,34 @@
       "vehicleYear": "e.g. 2020",
       "vehicleModel": "e.g. Camry",
       "select": "Choose an option",
-      "location": "e.g. Elbridge",
+      "location": "Street address, town, state and ZIP code",
       "notes": "Tell us about your key or fob, or any timing preferences.",
       "vehicleMake": "e.g. Toyota"
     },
     "services": [
       {
-        "value": "Spare key",
-        "label": "Spare key"
+        "value": "Add 2nd key",
+        "label": "Add 2nd key"
       },
       {
-        "value": "Replacement key",
-        "label": "Replacement key"
-      },
-      {
-        "value": "Key fob or remote",
-        "label": "Key fob or remote"
-      },
-      {
-        "value": "Smart key programming",
-        "label": "Smart key programming"
+        "value": "Add 3rd key",
+        "label": "Add 3rd key"
       },
       {
         "value": "All keys lost",
         "label": "All keys lost"
       },
       {
-        "value": "Help choosing the right key",
-        "label": "I’m not sure yet"
+        "value": "Lock out",
+        "label": "Lock out"
+      },
+      {
+        "value": "Key repair",
+        "label": "Key repair"
+      },
+      {
+        "value": "Other",
+        "label": "Other"
       }
     ],
     "workingKeys": [
@@ -67,6 +69,25 @@
         "label": "I’m not sure"
       }
     ],
+    "pushToStartOptions": [
+      { "value": "Yes", "label": "Yes" },
+      { "value": "No", "label": "No" },
+      { "value": "Not sure", "label": "I’m not sure" }
+    ],
+    "visitPreferences": [
+      {
+        "value": "mobile",
+        "label": "Please come to me",
+        "detail": "Mobile service within 20 miles of our Elbridge shop."
+      },
+      {
+        "value": "shop",
+        "label": "I’ll bring the vehicle to your shop",
+        "detail": "Vehicle will be brought to our location by appointment."
+      }
+    ],
+    "vehicleAtShop": "Vehicle will be brought to our location:",
+    "responseTime": "We’ll reply within 1 business day after you send your request. Your appointment is confirmed once we reply.",
     "times": [
       {
         "value": "Morning",
@@ -83,9 +104,9 @@
     ],
     "submit": "Continue to text",
     "copy": "Copy request",
-    "handoff": "Opens a text to {phone}. Review your request and tap Send in your texting app. We’ll reply to confirm the appointment.",
+    "handoff": "Opens a text to {phone}. Review your request and tap Send in your texting app.",
     "fallback": "No texting app on this device? Copy your request and text it to {phone} from your phone.",
-    "ready": "Your request is ready in your texting app. Tap Send there. Your appointment is confirmed once we reply.",
+    "ready": "Your request is ready in your texting app. Tap Send there. We’ll reply within 1 business day after you send it. Your appointment is confirmed once we reply.",
     "copied": "Request copied. Paste it into a text to {phone} and tap Send.",
     "copyFallback": "Select and copy the request below, then text it to {phone}.",
     "preview": "Your appointment request",
@@ -106,7 +127,7 @@
       "urgentDescription": "Skip the form. Tell us where you are and what you drive so we can check availability and help with your next step.",
       "call": "Call now",
       "text": "Text now",
-      "availability": "Call or text to confirm availability. Shop visits are by appointment.",
+      "availability": "Mobile service is limited to 20 miles from our Elbridge shop. Call or text to confirm coverage and availability. Shop visits are by appointment.",
       "routineInstead": "I’d rather request an appointment",
       "changeAnswer": "Back to the first question",
       "steps": [
@@ -121,11 +142,11 @@
       "review": "Review my request",
       "vehicleTitle": "What do you drive?",
       "vehicleDescription": "Your year, make, and model help us find a compatible key or fob.",
-      "keyTitle": "Do you have another working key?",
+      "keyTitle": "Tell us about your key",
       "keyDescription": "Tell us what you have and what you need.",
       "noKey": "No working key? We’ll check the replacement options for your vehicle. If you’re stranded, call or text us now.",
       "contactTitle": "How can we reach you?",
-      "contactDescription": "Share your details and, if you like, a preferred time. We’ll reply with availability and pricing before confirming your visit.",
+      "contactDescription": "Share your contact details and choose mobile service or a shop visit. Mobile service is limited to a 20-mile radius from our Elbridge shop. Preferred dates and times are optional.",
       "reviewTitle": "Ready to text your request?",
       "reviewDescription": "Check the details below. Your texting app opens next; tap Send there to send your request.",
       "appointmentOnly": "By appointment",

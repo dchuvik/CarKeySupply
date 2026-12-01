@@ -20,6 +20,7 @@
     "check:images": "tsx src/scripts/check-images.ts",
     "design:sync": "tsx src/scripts/sync-design.ts",
     "assets:gen": "node src/scripts/generate-favicons.cjs",
+    "assets:map": "node scripts/generate-service-area-map.mjs",
     "assets:img": "tsx src/scripts/optimize-images.ts",
     "test": "vitest",
     "ai:check": "npm run check:types && npm run check:imports && npm run test -- --run",

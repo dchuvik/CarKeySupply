@@ -4,15 +4,17 @@ import Container from "@components/ui/layout/Container.astro";
 import Heading from "@components/ui/atoms/Heading.astro";
 import Text from "@components/ui/atoms/Text.astro";
 import SmartImage from "@components/ui/atoms/SmartImage.astro";
+import Button from "@components/ui/atoms/Button.astro";
 
 type Project = { category: string; title: string; image: string; alt: string };
-interface Props { sectionId?: string; title?: string; description?: string; linkLabel?: string; linkHref?: string; items?: Project[]; class?: string; }
+interface Props { sectionId?: string; title?: string; description?: string; linkLabel?: string; linkHref?: string; items?: Project[]; dealerOffer?: { heading: string; description: string; linkLabel: string }; class?: string; }
 const props = Astro.props as Props;
 const title = props.title;
 const description = props.description;
 const linkLabel = props.linkLabel;
 const linkHref = props.linkHref;
 const items = props.items ?? [];
+const dealerOffer = props.dealerOffer;
 ---
 
 <Section id={props.sectionId ?? "realizacje"} tone="page" class:list={["relative z-[1] -mt-4 rounded-t-[var(--rounded-lg)] pb-16", props.class]}>
@@ -50,10 +52,20 @@ const items = props.items ?? [];
         </a>
       ))}
     </div>
+    {dealerOffer && <div class="dealer-offer">
+      <div class="dealer-offer-copy">
+        <Heading tag="h3" variant="feature-title">{dealerOffer.heading}</Heading>
+        <Text variant="body">{dealerOffer.description}</Text>
+      </div>
+      <Button href={linkHref} variant="primary" class="w-full shrink-0 sm:w-auto">{dealerOffer.linkLabel}</Button>
+    </div>}
   </Container>
 </Section>
 
 <style>
+  .dealer-offer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem 2rem; margin-top: 2rem; padding: clamp(1.5rem, 3vw, 2.5rem); border: 1px solid var(--color-outline-variant); border-radius: var(--ui-radius-lg); background: var(--color-brand-cream); }
+  .dealer-offer-copy { display: grid; flex: 1 1 28rem; min-width: 0; gap: 0.75rem; }
+
   .projects-intro {
     display: grid;
     gap: 1.5rem;

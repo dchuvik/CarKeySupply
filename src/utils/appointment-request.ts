@@ -6,6 +6,8 @@ export interface AppointmentRequest {
   vehicleModel: string;
   service: string;
   workingKey: string;
+  pushToStart: string;
+  visitPreference: string;
   preferredDate: string;
   preferredTime: string;
   location: string;
@@ -35,8 +37,8 @@ export function buildSmsUrl(phone: string, message: string, appleDevice = false)
 
 export function buildAppointmentMessage(request: AppointmentRequest, copy: AppointmentMessageCopy): string {
   const fields: (keyof AppointmentRequest)[] = [
-    'name', 'phone', 'vehicleYear', 'vehicleMake', 'vehicleModel', 'service', 'workingKey',
-    'preferredDate', 'preferredTime', 'location', 'notes',
+    'name', 'phone', 'vehicleYear', 'vehicleMake', 'vehicleModel', 'service', 'workingKey', 'pushToStart',
+    'visitPreference', 'location', 'preferredDate', 'preferredTime', 'notes',
   ];
   return [
     copy.messageHeading,

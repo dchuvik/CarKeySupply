@@ -4,8 +4,9 @@ import { buildAppointmentMessage, buildSmsUrl, getAppointmentToday, normalizeSms
 
 const request: AppointmentRequest = {
   name: 'Alex & Sam', phone: '(315) 555-0123', vehicleYear: '2020', vehicleMake: 'Toyota', vehicleModel: 'Camry',
-  service: 'Spare key', workingKey: 'Yes', preferredDate: '2026-11-02', preferredTime: 'Afternoon',
-  location: 'Elbridge, NY', notes: 'Need a spare + remote. Available after 1:00.',
+  service: 'Add 2nd key', workingKey: 'Yes', pushToStart: 'Yes', visitPreference: 'Please come to me',
+  preferredDate: '2026-11-02', preferredTime: 'Afternoon',
+  location: '123 Main St, Elbridge, NY 13060', notes: 'Need a spare + remote. Available after 1:00.',
 };
 
 describe('appointment text requests', () => {
@@ -22,7 +23,10 @@ describe('appointment text requests', () => {
     expect(body).toContain('2020');
     expect(body).toContain('Make: Toyota');
     expect(body).toContain('Model: Camry');
-    expect(body).toContain('Spare key');
+    expect(body).toContain('Add 2nd key');
+    expect(body).toContain('Does your vehicle have push-to-start?: Yes');
+    expect(body).toContain('Please come to me');
+    expect(body).toContain('123 Main St, Elbridge, NY 13060');
     expect(body).toContain('(315) 555-0123');
     expect(body).toContain('2026-11-02');
     expect(body).toContain('Afternoon (Eastern)');
@@ -46,6 +50,13 @@ describe('appointment text requests', () => {
 
   it('omits empty optional notes', () => {
     expect(buildAppointmentMessage({ ...request, notes: ' ' }, appointments.en)).not.toContain('Anything else?');
+  });
+
+  it('supports bringing the vehicle to the shop without a vehicle address', () => {
+    const body = buildAppointmentMessage({ ...request, visitPreference: 'I’ll bring the vehicle to your shop', location: '' }, appointments.en);
+    expect(body).toContain('I’ll bring the vehicle to your shop');
+    expect(body).not.toContain(appointments.en.labels.location);
+    expect(body).not.toContain(request.location);
   });
 
   it('supports a request without a preferred appointment date or time', () => {

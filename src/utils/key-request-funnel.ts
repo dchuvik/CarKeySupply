@@ -18,11 +18,22 @@ export function initKeyRequestFunnels() {
     const status = root.querySelector<HTMLElement>('[data-funnel-status]')!;
     const phone = form.querySelector<HTMLInputElement>('[name="phone"]')!;
     const date = form.querySelector<HTMLInputElement>('[name="preferredDate"]')!;
+    const address = form.querySelector<HTMLInputElement>('[name="location"]')!;
     const vehicle = initVehicleSelector(root);
     const withPhone = (text: string) => text.replace('{phone}', recipient);
     let current = '0';
 
     root.querySelector<HTMLAnchorElement>('[data-urgent-sms]')!.href = buildSmsUrl(recipient, flow.urgentMessage, isAppleDevice());
+
+    function syncVisitPreference() {
+      const preference = form.querySelector<HTMLInputElement>('[name="visitPreference"]:checked')?.value;
+      const mobile = preference === 'mobile';
+      root.querySelector<HTMLElement>('[data-vehicle-address]')!.hidden = !mobile;
+      root.querySelector<HTMLElement>('[data-vehicle-at-shop]')!.hidden = preference !== 'shop';
+      address.disabled = !mobile;
+      address.required = mobile;
+      if (!mobile) address.setCustomValidity('');
+    }
 
     function showStep(step: string, focus = true) {
       current = step;
@@ -79,9 +90,9 @@ export function initKeyRequestFunnels() {
 
     function prepareMessage(): string | undefined {
       if (!validate(['1', '2', '3'])) return;
-      const request = { ...Object.fromEntries(new FormData(form).entries()), ...vehicle.values() } as unknown as AppointmentRequest;
+      const request = { location: '', ...Object.fromEntries(new FormData(form).entries()), ...vehicle.values() } as unknown as AppointmentRequest;
       const translated = { ...request };
-      for (const [field, options] of [['workingKey', copy.workingKeys], ['service', copy.services], ['preferredTime', copy.times]] as const) {
+      for (const [field, options] of [['workingKey', copy.workingKeys], ['pushToStart', copy.pushToStartOptions], ['visitPreference', copy.visitPreferences], ['service', copy.services], ['preferredTime', copy.times]] as const) {
         translated[field] = options.find((option) => option.value === request[field])?.label ?? request[field];
       }
       const message = buildAppointmentMessage(translated, copy);
@@ -106,6 +117,7 @@ export function initKeyRequestFunnels() {
     });
     form.addEventListener('change', () => {
       root.querySelector<HTMLElement>('[data-no-key]')!.hidden = form.querySelector<HTMLInputElement>('[name="workingKey"]:checked')?.value !== 'No';
+      syncVisitPreference();
     });
     form.addEventListener('submit', (event) => {
       event.preventDefault();
@@ -132,6 +144,7 @@ export function initKeyRequestFunnels() {
         preview.select();
       }
     });
+    syncVisitPreference();
     showStep('0', false);
   });
 }

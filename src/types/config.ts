@@ -15,6 +15,7 @@ export interface CompanyConfig {
   state?: string;
   country?: string;
   areaServed?: string[];
+  serviceRadiusMiles?: number;
   services?: string[];
   phone: string;
   email: string;

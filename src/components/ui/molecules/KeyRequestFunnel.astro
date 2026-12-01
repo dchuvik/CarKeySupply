@@ -20,6 +20,7 @@ const phoneHref = `tel:${normalizeSmsNumber(company.phone)}`;
 const smsHref = buildSmsUrl(company.phone, flow.urgentMessage);
 const withPhone = (text: string) => text.replace('{phone}', company.phone);
 const vehicle = copy.vehicleSelect;
+const shopAddress = `${company.address}, ${company.city}, ${company.state} ${company.zipCode}`;
 ---
 
 <div id={id} class="key-funnel" data-key-funnel data-locale={locale} data-phone={company.phone}>
@@ -104,10 +105,16 @@ const vehicle = copy.vehicleSelect;
       <Heading id={fieldId('key-title')} tag="h2" class="funnel-title" tabindex="-1">{flow.keyTitle}</Heading>
       <Text class="funnel-description">{flow.keyDescription}</Text>
       <fieldset class="funnel-key-options">
-        <legend class="sr-only">{copy.labels.workingKey} *</legend>
+        <legend class="funnel-question">{copy.labels.workingKey} *</legend>
         {copy.workingKeys.map((option) => <label><input type="radio" name="workingKey" value={option.value} required /><span>{option.label}</span></label>)}
       </fieldset>
       <Text data-no-key hidden variant="feature-body-sm" class="my-4 rounded-xl bg-brand-accent/15 p-4">{flow.noKey} <a href={phoneHref} class="underline underline-offset-2">{company.phone}</a></Text>
+      <div class="mt-5">
+        <fieldset class="funnel-key-options">
+          <legend class="funnel-question">{copy.labels.pushToStart} *</legend>
+          {copy.pushToStartOptions.map((option) => <label><input type="radio" name="pushToStart" value={option.value} required /><span>{option.label}</span></label>)}
+        </fieldset>
+      </div>
       <div class="mt-5">
         <Label for={fieldId('service')}>{copy.labels.service} *</Label>
         <select id={fieldId('service')} name="service" class="ui-form-input" required>
@@ -129,9 +136,17 @@ const vehicle = copy.vehicleSelect;
           <Label for={fieldId('phone')}>{copy.labels.phone} *</Label>
           <Input id={fieldId('phone')} name="phone" type="tel" autocomplete="tel" placeholder={copy.placeholders.phone} required maxlength="25" />
         </div>
-        <div class="funnel-field-full">
+        <fieldset class="funnel-key-options funnel-visit-options funnel-field-full">
+          <legend class="funnel-question">{copy.labels.visitPreference} *</legend>
+          {copy.visitPreferences.map((option) => <label><input type="radio" name="visitPreference" value={option.value} required /><span><strong>{option.label}</strong><span class="funnel-visit-detail">{option.detail}</span></span></label>)}
+        </fieldset>
+        <div class="funnel-field-full" data-vehicle-address hidden>
           <Label for={fieldId('location')}>{copy.labels.location} *</Label>
-          <Input id={fieldId('location')} name="location" autocomplete="address-level2" placeholder={copy.placeholders.location} required maxlength="100" />
+          <Input id={fieldId('location')} name="location" autocomplete="street-address" placeholder={copy.placeholders.location} maxlength="200" disabled />
+        </div>
+        <div class="funnel-field-full rounded-xl bg-brand-accent/15 p-4" data-vehicle-at-shop hidden>
+          <Text variant="feature-body-sm">{copy.vehicleAtShop}</Text>
+          <address class="mt-1 not-italic">{shopAddress}</address>
         </div>
         <div>
           <Label for={fieldId('date')}>{copy.labels.preferredDate}</Label>
@@ -163,6 +178,7 @@ const vehicle = copy.vehicleSelect;
         <Button type="button" variant="outline" data-funnel-copy>{copy.copy}</Button>
       </div>
       <Text variant="disclaimer" class="mt-4 text-brand-dark/65">{withPhone(copy.fallback)}</Text>
+      <Text data-response-time variant="feature-body-sm" class="mt-5 font-medium">{copy.responseTime}</Text>
     </section>
 
     <div data-funnel-navigation hidden class="funnel-navigation">
@@ -208,6 +224,12 @@ const vehicle = copy.vehicleSelect;
   .funnel-key-options label { position: relative; display: flex; align-items: center; gap: 0.5rem; min-height: 3rem; padding: 0.65rem 1rem; border: 1px solid var(--color-outline-variant); border-radius: var(--ui-radius-base); cursor: pointer; }
   .funnel-key-options label:has(:checked) { border-color: var(--color-brand-dark); background: var(--color-brand-cream); }
   .funnel-key-options input { width: 1rem; height: 1rem; accent-color: var(--color-brand-dark); }
+  .funnel-question { width: 100%; margin-bottom: 0.75rem; font-size: 1rem; font-weight: 600; line-height: 1.5; }
+  .funnel-visit-options { display: grid; }
+  .funnel-visit-options label { align-items: flex-start; padding: 1rem; }
+  .funnel-visit-options input { flex-shrink: 0; margin-top: 0.3rem; }
+  .funnel-visit-options strong { font-size: 1rem; line-height: 1.5; }
+  .funnel-visit-detail { display: block; margin-top: 0.25rem; color: var(--ui-text-on-light-subtle); font-size: 0.875rem; line-height: 1.5; }
   .funnel-navigation { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem; padding-top: 1.5rem; margin-top: 1.5rem; border-top: 1px solid var(--color-outline-variant); }
   @container (min-width: 26rem) { .funnel-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 380px) { .funnel-choice { padding: 1rem; gap: 0.65rem; } .funnel-choice-icon { display: none; } .funnel-actions { flex-direction: column; } }

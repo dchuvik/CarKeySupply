@@ -2,7 +2,7 @@
   "en": {
     "page": {
       "title": "Auto Locksmith in Elbridge, NY | Car Keys & Fobs | Car Key Supply",
-      "description": "Car Key Supply, your automotive locksmith in Elbridge, NY. Car key cutting, replacement keys and fob programming. Keys in stock. Serving Greater Syracuse.",
+      "description": "Car keys and fobs in Elbridge, serving Central NY, Auburn and nearby communities. Shop visits by appointment; mobile service within 20 miles.",
       "heading": "Car keys & fobs in Elbridge, NY"
     },
     "navigation": {
@@ -53,38 +53,41 @@
         },
         "trustedBy": "Serving",
         "trustItems": [
-          "ELBRIDGE",
-          "SYRACUSE",
-          "OSWEGO",
-          "& BEYOND"
+          "CENTRAL NY",
+          "AUBURN & NEARBY"
         ],
         "image": "/assets/images/hero.png",
         "imageAlt": "Car keys and fobs beside a key programming tablet and key cutting machine",
         "stats": [
           {
-            "value": "Cut",
-            "label": "Car key cutting"
+            "value": "10 years",
+            "label": "Automotive security experience"
           },
           {
-            "value": "Program",
-            "label": "Keys & key fobs"
+            "value": "~25 min",
+            "label": "Average time to get your new car key ready"
           },
           {
             "value": "In stock",
-            "label": "A wide selection of keys & fobs"
+            "label": "Most keys ready for immediate availability"
           },
           {
             "value": "Local",
-            "label": "Elbridge & Greater Syracuse"
+            "label": "Central NY, Auburn & nearby"
           }
         ]
       },
       "nova-projects": {
         "sectionId": "keys-in-stock",
         "title": "Spare keys, replacement keys & fobs.",
-        "description": "We keep a wide selection of car keys and key fobs in stock. From a spare for the family car to a replacement remote, tell us what you drive and we'll check the right match for your vehicle.",
+        "description": "We specialize in smart keys, transponder blade keys and remotes. Most keys are kept in stock for immediate availability. Tell us your vehicle's year, make and model so we can confirm the right match before your visit.",
         "linkLabel": "Schedule an appointment",
         "linkHref": "#schedule-appointment",
+        "dealerOffer": {
+          "heading": "Bring us your dealer quote.",
+          "description": "Save money on your car key needs. Many of our customers find they've saved about half of the price their dealer quoted. We'll beat any quote you've received from the dealer.",
+          "linkLabel": "Get a quote"
+        },
         "items": [
           {
             "category": "CAR KEYS",
@@ -102,33 +105,27 @@
       },
       "nova-services": {
         "title": "Locksmith services.",
-        "description": "Cutting, replacement & programming for your vehicle.",
+        "description": "Add 2nd or 3rd car keys, all car keys lost & lockouts.",
         "linkLabel": "Schedule an appointment",
         "linkHref": "#schedule-appointment",
         "items": [
           {
             "number": "01.",
-            "icon": "key",
-            "title": "Car key cutting",
-            "description": "Need a new key cut? We cut automotive keys to match your vehicle, including many transponder and high-security key styles. Share your year, make and model to check compatibility."
+            "icon": "copy",
+            "title": "Add 2nd or 3rd car keys",
+            "description": "Need a backup or a key for another driver? We cut and program additional car keys and fobs to match your vehicle. Bring your existing keys to your appointment."
           },
           {
             "number": "02.",
-            "icon": "cpu",
-            "title": "Key programming",
-            "description": "A cut key may also need programming to start your car. We program compatible transponder and chipped keys for a wide range of makes and models."
+            "icon": "key",
+            "title": "All car keys lost",
+            "description": "Lost every key to your car? Share your year, make, model and location so we can check replacement options and arrange key cutting and programming for your vehicle."
           },
           {
             "number": "03.",
-            "icon": "car",
-            "title": "Key fobs & remotes",
-            "description": "Replace a missing or worn-out fob, remote, or push-to-start smart key. We match and program compatible replacements for your specific vehicle."
-          },
-          {
-            "number": "04.",
-            "icon": "copy",
-            "title": "Spare & replacement keys",
-            "description": "Down to your last key, or need an extra for another driver? We help you get a spare or replacement and confirm the available options if all your keys are lost."
+            "icon": "lock-open",
+            "title": "Car lockouts",
+            "description": "Locked your keys inside the car? Call or text with your location and vehicle details to check availability. Mobile service stays within 20 miles of our Elbridge shop."
           }
         ],
         "id": "services"
@@ -136,16 +133,16 @@
       "nova-team": {
         "sectionId": "about",
         "title": "Your local car key locksmith.",
-        "description": "Visit our Elbridge shop at 598 State Route 5, Elbridge, NY 13060, by appointment. We cut spare and replacement car keys and program key fobs for drivers across Greater Syracuse and Central New York. Call, text, or start with the questions above to arrange your visit.",
+        "description": "With 10 years of experience in automotive security, we help drivers across Central NY, including Auburn and nearby communities, get the car keys they need. Visit our shop at 598 State Route 5, Elbridge, NY 13060, by appointment. Mobile service is available within 20 miles of the shop.",
         "image": "/assets/images/shop.webp",
         "imageAlt": "Car Key Supply shop at 598 State Route 5 in Elbridge, with the number 598 beside the garage door",
         "checks": [
-          "Key cutting and programming in one place",
-          "Keys, fobs, remotes and smart keys",
+          "Member of the National Automotive Service Task Force (NASTF)",
+          "Newest software, tools and programmers to cut and program your car keys",
           "Compatibility checked for your year, make and model"
         ],
         "teamCount": "Elbridge",
-        "teamLabel": "New York | Serving Central NY",
+        "teamLabel": "Central NY | Auburn & nearby",
         "teamAriaLabel": "Our home base",
         "teamAvatars": [],
         "buttonLabel": "See our service area",
@@ -179,23 +176,15 @@
       "feature-grid": {
         "sectionId": "service-area",
         "data": {
-          "heading": "Elbridge roots. Greater Syracuse reach.",
-          "intro": "Looking for an automotive locksmith, car key cutting or key fob programming near Syracuse? Car Key Supply is based in Elbridge and serves Greater Syracuse, Onondaga County, Oswego County and nearby Central New York communities. Share your location to confirm service arrangements.",
+          "heading": "Serving Central NY.",
+          "intro": "We serve most of the CNY region, including Auburn and nearby communities. Our mobile service area is a 20-mile radius around our shop at 598 State Route 5 in Elbridge, NY. Call or text your exact location to confirm coverage, or arrange a shop appointment.",
+          "mapAlt": "Static service-area map showing a shaded 20-mile radius centered on Car Key Supply at 598 State Route 5 in Elbridge, New York, with nearby towns and major roads.",
+          "mapCaption": "Shaded area: 20-mile radius from our Elbridge shop. This is straight-line distance; driving distances vary.",
           "items": [
             {
               "icon": "map-pin",
-              "title": "Elbridge & western suburbs",
-              "description": "Your local car key locksmith for Elbridge, Jordan, Camillus, Marcellus, Skaneateles, Fairmount and Solvay."
-            },
-            {
-              "icon": "map-trifold",
-              "title": "Syracuse & surrounding suburbs",
-              "description": "Serving Syracuse, Liverpool, Baldwinsville, Clay, Cicero, North Syracuse, Brewerton, Mattydale, Salina, Lysander, East Syracuse, DeWitt, Fayetteville, Manlius and Jamesville."
-            },
-            {
-              "icon": "navigation-arrow",
-              "title": "Fulton & Oswego County",
-              "description": "Car key cutting and fob programming for drivers in Fulton, Oswego, Phoenix, Central Square, Hannibal, Mexico, Palermo and Pennellville."
+              "title": "Auburn & nearby communities",
+              "description": "Based in Elbridge and serving Auburn and nearby Central NY communities. Mobile visits stay within the shaded 20-mile area. Customers farther away are welcome to book a shop appointment."
             }
           ]
         }
@@ -212,15 +201,19 @@
           },
           {
             "q": "Are you an automotive locksmith in Elbridge, NY?",
-            "a": "Yes. Car Key Supply is based in Elbridge, NY and specializes in automotive key cutting, replacement keys, key programming and key fobs. We serve drivers throughout Greater Syracuse and nearby Central New York communities."
+            "a": "Yes. Car Key Supply is based in Elbridge, NY and specializes in automotive key cutting, replacement keys, key programming and key fobs. We serve most of the Central NY region, including Auburn and nearby communities. Mobile service is limited to a 20-mile radius from our shop; shop visits are by appointment."
           },
           {
             "q": "What vehicles can you cut and program keys for?",
-            "a": "We work with nearly every make and model, including many domestic, Asian and European vehicles. The exact key and programming options depend on the year, model and key system. Share those details so we can confirm your vehicle."
+            "a": "We work with nearly every make and model, including many domestic, Japanese and European vehicles. The exact key and programming options depend on the year, model and key system. Share those details so we can confirm your vehicle."
           },
           {
             "q": "Do you have keys and key fobs in stock?",
-            "a": "Yes. We carry a wide selection of automotive keys, fobs and remotes in stock. Inventory varies by vehicle, so check with us before making a trip to confirm the correct key or fob is available."
+            "a": "Yes. Most keys are kept in stock for immediate availability, including smart keys, transponder blade keys and remotes. Share your vehicle's year, make and model before your visit so we can confirm the correct key or fob is available."
+          },
+          {
+            "q": "How long does it take to get a new car key?",
+            "a": "On average, it takes us about 25 minutes from start to finish to have your new car key ready. The exact time depends on your vehicle, key system and the service needed."
           },
           {
             "q": "Can you program a push-to-start smart key?",
@@ -232,11 +225,11 @@
           },
           {
             "q": "How much does a replacement key or key fob cost?",
-            "a": "Pricing depends on your vehicle, the key or fob it uses, and the cutting and programming required. Share your year, make, model and whether you have a working key so we can discuss an accurate quote."
+            "a": "Pricing depends on your vehicle, key or fob, and the cutting and programming required. Many of our customers find they've saved about half of the price their dealer quoted. We'll beat any quote you've received from the dealer. Share your vehicle details and dealer quote so we can discuss your price."
           },
           {
-            "q": "Do you serve Syracuse and the surrounding towns?",
-            "a": "Yes. We’re based in Elbridge, NY and serve Greater Syracuse, including Jordan, Camillus, Liverpool, Baldwinsville, Clay, Cicero, North Syracuse, East Syracuse, DeWitt, Fayetteville, Manlius and Skaneateles, plus Fulton and Oswego County communities. Let us know where you are to confirm arrangements."
+            "q": "How far do you travel for mobile service?",
+            "a": "Our mobile service is limited to a 20-mile radius from 598 State Route 5 in Elbridge, NY. The service-area map shows this straight-line radius; driving distances vary. Send your exact location so we can confirm coverage and availability. If you're outside the circle, you can arrange a shop appointment instead."
           },
           {
             "q": "Can you program a key or fob I bought online?",
@@ -296,7 +289,7 @@
       "ariaLegal": "Legal documents",
       "ariaNavigation": "Footer navigation",
       "copyright": "Car Key Supply | Elbridge, New York. All rights reserved.",
-      "locationLabel": "Based in Elbridge, NY | Serving Greater Syracuse",
+      "locationLabel": "Based in Elbridge, NY | Serving Central NY",
       "phoneLabel": "Call about your key",
       "emailLabel": "Email your vehicle details",
       "attributionPrefix": "Design and development by ",

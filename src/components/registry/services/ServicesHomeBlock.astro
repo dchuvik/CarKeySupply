@@ -139,9 +139,7 @@ const items = props.items ?? [];
 
   .nova-service-title {
     min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    white-space: normal;
     font-size: clamp(0.95rem, 1.2vw, 1.125rem) !important;
     line-height: 1.2;
   }
@@ -216,7 +214,7 @@ const items = props.items ?? [];
     }
 
     .nova-services-grid {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: clamp(0.75rem, 1.5vw, 1.5rem);
     }
 

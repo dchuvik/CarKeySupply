@@ -1,6 +1,6 @@
 ﻿# Car Key Supply setup
 
-Car Key Supply is an automotive locksmith in Elbridge, NY, serving Greater Syracuse and Central New York. The site is English-only.
+Car Key Supply is an automotive locksmith in Elbridge, NY, serving most of the Central NY region, including Auburn and nearby communities. Mobile service is limited to a 20-mile radius from the shop. The site is English-only.
 
 ## Business details
 
@@ -12,6 +12,8 @@ Homepage, navigation and footer copy live in `src/data/i18n/nova.json`. The home
 
 The homepage starts by asking whether help is urgent. Urgent visitors get immediate call and text links. Non-urgent visitors move through vehicle year/make/model, working-key status and service, contact details, and a review step. Preferred date/time and notes are optional. The existing appointment buttons open the same funnel in an accessible dialog.
 
+The form asks whether the vehicle has push-to-start and offers Add 2nd key, Add 3rd key, All keys lost, Lock out, Key repair and Other. Customers choose whether we come to them or they bring the vehicle to the shop. Mobile requests require the vehicle's full address; shop visits show the Elbridge shop address and omit any previously entered vehicle address from the text. These answers are included in the prepared request. The review step says we reply within 1 business day after the customer sends it.
+
 Continuing from the review opens the customer's texting app with a prepared request to the phone in `company.json`. They review it and tap Send. The business confirms availability by reply. The urgent path does not require a form.
 
 The form does not submit to a website endpoint or save details in browser storage. A message preview and copy option support desktop visitors and devices without SMS support. Form and funnel copy live in `src/data/global/appointments.json`; shared behavior lives in `src/utils/key-request-funnel.ts`.
@@ -21,6 +23,10 @@ Vehicle years and makes use dropdowns. The make list in `src/data/global/vehicle
 ## Shop map and directions
 
 The about section includes a lazy-loaded Google Map, the shop photo and a directions button. Both map and directions use the address in `company.json`; the directions link lets visitors choose their starting point in Google Maps. Location-card copy lives in `src/data/global/shop-location.json`. No API key or additional package is needed. The site's content security policy permits the Google Maps frame, and the privacy/cookie pages describe this external content.
+
+The separate service-area section uses a local static SVG at `public/assets/maps/service-area.svg`, centered on the shop's Census-geocoded `geo` coordinates in `company.json`. Mobile service is limited to `serviceRadiusMiles` (20 miles); the circle measures straight-line distance, not driving mileage. Customers outside the radius can book a shop visit. Homepage, FAQ, request-form and structured business data reflect this limit.
+
+After changing the coordinates or radius, update the matching customer-facing copy and run `npm run assets:map` to regenerate the SVG. This manual command fetches a public-domain USGS Topo basemap, caching each exact extent in `node_modules/.cache/service-area/`. Ordinary builds and map views do not contact any map API. Keep the USGS source credit beside the map.
 
 ## Photos
 

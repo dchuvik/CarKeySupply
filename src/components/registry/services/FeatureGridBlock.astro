@@ -1,7 +1,4 @@
 ---
-// Why: FeatureGridBlock is a reusable "feature grid" section
-// project (FeatureGridBlock).The client reveal and raw <i> were replaced with the Icon atom
-// of the starter kit.
 import Section from "@components/ui/layout/Section.astro";
 import Container from "@components/ui/layout/Container.astro";
 import SectionHeader from "@components/ui/molecules/SectionHeader.astro";
@@ -19,7 +16,7 @@ export interface FeatureGridItem {
 interface Props {
   sectionId?: string;
 /** The contents of the section; override the default JSON. */
-	data: { heading: string; intro: string; items: FeatureGridItem[] };
+	data: { heading: string; intro: string; mapAlt: string; mapCaption: string; items: FeatureGridItem[] };
 	locale?: "en";
 	/** Section heading tag: 'h2' by default, 'h1' when the block is the first section without hero (SEO). */
 	headingTag?: string;
@@ -44,10 +41,18 @@ const items = t.items ?? [];
 			titleTag={headingTag}
 			align="center"
 		/>
-		<div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+		<div class="service-area-layout">
+			<figure class="service-area-map">
+				<img src="/assets/maps/service-area.svg" alt={t.mapAlt} width="800" height="760" loading="lazy" decoding="async" />
+				<figcaption>
+					<Text variant="feature-body-sm">{t.mapCaption}</Text>
+					<a class="service-area-credit" href="https://www.usgs.gov/programs/national-geospatial-program/national-map" target="_blank" rel="noopener noreferrer">Map source: USGS The National Map</a>
+				</figcaption>
+			</figure>
+			<div class="service-area-details">
 			{
 				items.map((item) => (
-					<article class="flex flex-col gap-4 p-6 ui-radius-lg ui-bg-surface ui-elevation-soft">
+					<article class="flex flex-col gap-3 p-6 ui-radius-lg ui-bg-surface">
 						{/* Why: atom Icon instead of client <i class:list> - consistent
 						    Phosphor icon rendering throughout the library. */}
 						<Icon name={item.icon} class="text-3xl text-brand-primary" />
@@ -60,6 +65,17 @@ const items = t.items ?? [];
 					</article>
 				))
 			}
+			</div>
 		</div>
 	</Container>
 </Section>
+
+<style>
+  .service-area-layout { display: grid; align-items: center; gap: 2rem; }
+  .service-area-map { min-width: 0; margin: 0; overflow: hidden; border: 1px solid var(--color-outline-variant); border-radius: var(--ui-radius-xl); background: var(--color-surface); }
+  .service-area-map img { display: block; width: 100%; height: auto; }
+  .service-area-map figcaption { display: grid; gap: 0.75rem; padding: 1.25rem; border-top: 1px solid var(--color-outline-variant); }
+  .service-area-credit { width: fit-content; font-size: 0.875rem; text-decoration: underline; text-underline-offset: 0.2em; }
+  .service-area-details { display: grid; gap: 1rem; }
+  @media (min-width: 1024px) { .service-area-layout { grid-template-columns: minmax(0, 1.6fr) minmax(18rem, 1fr); } }
+</style>

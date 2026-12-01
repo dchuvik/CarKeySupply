@@ -38,7 +38,16 @@ const schema = {
 		latitude: company.geo.lat,
 		longitude: company.geo.lng,
 	} : undefined,
-	areaServed: company.areaServed?.map((name) => ({
+	areaServed: company.geo && company.serviceRadiusMiles ? {
+		'@type': 'GeoCircle',
+		geoMidpoint: {
+			'@type': 'GeoCoordinates',
+			latitude: company.geo.lat,
+			longitude: company.geo.lng,
+		},
+		// Schema.org expects a radius in meters.
+		geoRadius: company.serviceRadiusMiles * 1609.344,
+	} : company.areaServed?.map((name) => ({
 		'@type': 'City',
 		name: `${name}, NY`,
 	})),
